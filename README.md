@@ -39,7 +39,33 @@
 ### Step 12: 
   Stop
 # Program:
+```c
+#include <stdio.h>
+
+void swapv(int a, int b) {
+    int t = a; a = b; b = t;
+    printf("Inside swapv: %d %d\n", a, b);
+}
+
+void swapr(int *a, int *b) {
+    int t = *a; *a = *b; *b = t;
+}
+
+int main(void) {
+    int a = 10, b = 20;
+    swapv(a, b);
+    printf("After call by value: %d %d\n", a, b);
+    swapr(&a, &b);
+    printf("After call by reference: %d %d\n", a, b);
+    return 0;
+}
+```
 # Output:
+```text
+Inside swapv: 20 10
+After call by value: 10 20
+After call by reference: 20 10
+```
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -77,7 +103,26 @@
 ### Step 10:
   Stop
 # Program:
+```c
+#include <stdio.h>
+
+long long fibo(int x) {
+    if (x < 2) return x;
+    return fibo(x - 1) + fibo(x - 2);
+}
+
+int main(void) {
+    int n;
+    if (scanf("%d", &n) != 1 || n < 1 || n > 25) return 1;
+    for (int i = 0; i < n; i++) printf("%s%lld", i ? " " : "", fibo(i));
+    printf("\n");
+    return 0;
+}
+```
 # Output:
+```text
+0 1 1 2 3 5 8
+```
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -119,7 +164,30 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 12:
   Stop
 # Program:
+```c
+#include <stdio.h>
+
+void printEvenOdd(int cur, int limit) {
+    if (cur > limit) return;
+    printf("%d", cur);
+    if ((long long)cur + 2 <= limit) {
+        printf(" ");
+        printEvenOdd(cur + 2, limit);
+    }
+}
+
+int main(void) {
+    int lowerLimit, upperLimit;
+    if (scanf("%d %d", &lowerLimit, &upperLimit) != 2) return 1;
+    printEvenOdd(lowerLimit, upperLimit);
+    printf("\n");
+    return 0;
+}
+```
 # Output:
+```text
+2 4 6 8 10
+```
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -161,7 +229,29 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11:
   Stop
 # Program:
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void) {
+    int n;
+    long long sum = 0;
+    if (scanf("%d", &n) != 1 || n < 1) return 1;
+    int *ptr = calloc((size_t)n, sizeof *ptr);
+    if (!ptr) return 1;
+    for (int i = 0; i < n; i++) {
+        if (scanf("%d", &ptr[i]) != 1) { free(ptr); return 1; }
+        sum += ptr[i];
+    }
+    printf("Sum: %lld\n", sum);
+    free(ptr);
+    return 0;
+}
+```
 # Output:
+```text
+Sum: 15
+```
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -197,6 +287,25 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+```c
+#include <stdio.h>
+
+void displayArray(int *arr, int size) {
+    for (int i = 0; i < size; i++) printf("%s%d", i ? " " : "", *(arr + i));
+    printf("\n");
+}
+
+int main(void) {
+    int arr[5];
+    for (int i = 0; i < 5; i++)
+        if (scanf("%d", &arr[i]) != 1) return 1;
+    displayArray(arr, 5);
+    return 0;
+}
+```
 # Output:
+```text
+1 2 3 4 5
+```
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
